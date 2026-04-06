@@ -59,9 +59,13 @@ This app can be deployed to cloud platforms like:
 - Google App Engine
 
 For Heroku deployment:
-1. Create a `requirements.txt` file with dependencies
-2. Add a `Procfile` with `web: python app.py`
-3. Push to Heroku
+1. Install Heroku CLI
+2. Login: `heroku login`
+3. Create app: `heroku create your-app-name`
+4. Push to Heroku: `git push heroku master`
+5. Open: `heroku open`
+
+Note: For production, set `app.run(debug=False)` and use environment variables for sensitive data.
 
 ## License
 
