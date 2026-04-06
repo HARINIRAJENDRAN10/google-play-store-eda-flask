@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PlayStore EDA Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<!-- ░░ HEADER ░░ -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo">
+      <span class="logo-icon">◈</span>
+      <span class="logo-text">AppInsights<em>Pro</em></span>
+    </div>
+    <nav class="top-nav">
+      <span class="nav-badge">10 Insights</span>
+      <span class="nav-badge accent">Top Mobile Apps Overview</span>
+      <button id="themeToggle" class="theme-toggle" onclick="toggleTheme()">🌙 Light Mode</button>
+    </nav>
+  </div>
+  <div class="header-ticker">
+    <span>10,841 apps</span><span class="sep">·</span>
+    <span>33 categories</span><span class="sep">·</span>
+    <span>Avg rating 4.19 ★</span><span class="sep">·</span>
+    <span>92.6% free apps</span><span class="sep">·</span>
+    <span>Actionable app health insights</span><span class="sep">·</span>
+  </div>
+</header>
+
+<!-- ░░ HERO ░░ -->
+<section class="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Mobile App Performance Dashboard</div>
+    <h1 class="hero-title">Understand<br><em>App Trends Quickly</em></h1>
+    <p class="hero-sub">10 quick insights for clear business decisions — ratings, usage, quality checks, trends, forecasting, and top app ranking.</p>
+    <div class="hero-stats">
+      <div class="hstat"><span class="hstat-n">10,841</span><span class="hstat-l">Apps</span></div>
+      <div class="hstat"><span class="hstat-n">10</span><span class="hstat-l">Experiments</span></div>
+      <div class="hstat"><span class="hstat-n">13</span><span class="hstat-l">Columns</span></div>
+      <div class="hstat"><span class="hstat-n">33</span><span class="hstat-l">Categories</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ EXPERIMENT GRID ░░ -->
+<section class="exp-grid-section">
+  <div class="section-label">— Select Experiment —</div>
+  <div class="exp-grid" id="expGrid">
+    <div class="exp-card" data-exp="1" onclick="loadExp(1)">
+      <span class="exp-num">01</span>
+      <div class="exp-icon">📊</div>
+      <h3>Overview Metrics</h3>
+      <p>Key numbers for rating, installs, price and app size</p>
+      <div class="exp-tag">Summary</div>
+    </div>
+    <div class="exp-card" data-exp="2" onclick="loadExp(2)">
+      <span class="exp-num">02</span>
+      <div class="exp-icon">🔍</div>
+      <h3>Data Completeness</h3>
+      <p>Check missing information and how filling impacts averages</p>
+      <div class="exp-tag">Data Health</div>
+    </div>
+    <div class="exp-card" data-exp="3" onclick="loadExp(3)">
+      <span class="exp-num">03</span>
+      <div class="exp-icon">🔗</div>
+      <h3>Reviews Link</h3>
+      <p>Combine app and review data to compare sentiment performance</p>
+      <div class="exp-tag">Context</div>
+    </div>
+    <div class="exp-card" data-exp="4" onclick="loadExp(4)">
+      <span class="exp-num">04</span>
+      <div class="exp-icon">📌</div>
+      <h3>Category Drill-Down</h3>
+      <p>View ratings and installs across core categories and app types</p>
+      <div class="exp-tag">Segment</div>
+    </div>
+    <div class="exp-card" data-exp="5" onclick="loadExp(5)">
+      <span class="exp-num">05</span>
+      <div class="exp-icon">📈</div>
+      <h3>Visual Patterns</h3>
+      <p>Easy charts for installs, ratings, and category comparisons</p>
+      <div class="exp-tag">Visual</div>
+    </div>
+    <div class="exp-card" data-exp="6" onclick="loadExp(6)">
+      <span class="exp-num">06</span>
+      <div class="exp-icon">⏳</div>
+      <h3>Trend Timeline</h3>
+      <p>How app updates and ratings evolve over months and years</p>
+      <div class="exp-tag">Trend</div>
+    </div>
+    <div class="exp-card" data-exp="7" onclick="loadExp(7)">
+      <span class="exp-num">07</span>
+      <div class="exp-icon">⚖️</div>
+      <h3>Rating Drivers</h3>
+      <p>Understand what most influences app ratings (downloads, reviews, price)</p>
+      <div class="exp-tag">Insight</div>
+    </div>
+    <div class="exp-card" data-exp="8" onclick="loadExp(8)">
+      <span class="exp-num">08</span>
+      <div class="exp-icon">📉</div>
+      <h3>Future Forecast</h3>
+      <p>Simple trend estimate to plan next updates</p>
+      <div class="exp-tag">Forecast</div>
+    </div>
+    <div class="exp-card" data-exp="9" onclick="loadExp(9)">
+      <span class="exp-num">09</span>
+      <div class="exp-icon">🧪</div>
+      <h3>Compare Groups</h3>
+      <p>Check if free vs paid apps or categories differ meaningfully</p>
+      <div class="exp-tag">Validation</div>
+    </div>
+    <div class="exp-card exp-card--feature" data-exp="10" onclick="loadExp(10)">
+      <span class="exp-num">10</span>
+      <div class="exp-icon">🏆</div>
+      <h3>Top Performers</h3>
+      <p>Ready dashboard for best apps, market share and top KPIs</p>
+      <div class="exp-tag">Executive</div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ EXPERIMENT PANEL ░░ -->
+<section class="panel-section" id="panelSection" style="display:none">
+  <div class="panel-header">
+    <button class="back-btn" onclick="closePanel()">← Back</button>
+    <div class="panel-title-group">
+      <span class="panel-num" id="panelNum"></span>
+      <h2 class="panel-title" id="panelTitle"></h2>
+    </div>
+    <span class="panel-tag" id="panelTag"></span>
+  </div>
+  <div class="panel-body" id="panelBody">
+    <div class="loader" id="loader">
+      <div class="loader-ring"></div>
+      <span>Crunching data…</span>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <span>Google Play Store EDA Lab · Built with Flask + Chart.js</span>
+  <span>10,841 apps · 13 features · 10 experiments</span>
+</footer>
+
+<script>
+// ══════════════════════════════════════════
+//  GLOBALS
+// ══════════════════════════════════════════
+const CHARTS = {};
+const expMeta = {
+  1: {title:'Descriptive Statistics in EDA', tag:'Univariate Analysis', num:'01'},
+  2: {title:'Handling & Recoding Missing / Null Values', tag:'Data Quality', num:'02'},
+  3: {title:'Data Merging', tag:'Integration', num:'03'},
+  4: {title:'OLAP Operations', tag:'Multidimensional', num:'04'},
+  5: {title:'Data Representation', tag:'Visualization', num:'05'},
+  6: {title:'Time Variant Analysis', tag:'Temporal', num:'06'},
+  7: {title:'Pooled OLS Regression', tag:'Statistical Modeling', num:'07'},
+  8: {title:'Forecasting', tag:'Predictive Analytics', num:'08'},
+  9: {title:'Hypothesis Testing', tag:'Inferential Stats', num:'09'},
+  10:{title:'Case Study — Data Visualization Dashboard', tag:'Capstone', num:'10'},
+};
+
+function destroyCharts() {
+  Object.keys(CHARTS).forEach(k => { try { CHARTS[k].destroy(); } catch(e){} delete CHARTS[k]; });
+}
+
+function loadExp(n) {
+  destroyCharts();
+  const m = expMeta[n];
+  document.getElementById('panelNum').textContent   = m.num;
+  document.getElementById('panelTitle').textContent = m.title;
+  document.getElementById('panelTag').textContent   = m.tag;
+  document.getElementById('panelBody').innerHTML    = '<div class="loader"><div class="loader-ring"></div><span>Crunching data…</span></div>';
+  document.getElementById('panelSection').style.display = 'block';
+  document.getElementById('panelSection').scrollIntoView({behavior:'smooth'});
+
+  // Mark active card
+  document.querySelectorAll('.exp-card').forEach(c=>c.classList.remove('active'));
+  document.querySelector(`.exp-card[data-exp="${n}"]`).classList.add('active');
+
+  fetch(`/exp${n}`)
+    .then(r => r.json())
+    .then(data => renderExp(n, data))
+    .catch(e => { document.getElementById('panelBody').innerHTML = `<div class="error-box">Error: ${e.message}</div>`; });
+}
+
+function closePanel() {
+  destroyCharts();
+  document.getElementById('panelSection').style.display = 'none';
+  document.querySelectorAll('.exp-card').forEach(c=>c.classList.remove('active'));
+}
+
+function applyTheme(theme) {
+  if (theme === 'light') {
+    document.body.classList.add('light');
+    document.getElementById('themeToggle').textContent = '☀️ Dark Mode';
+  } else {
+    document.body.classList.remove('light');
+    document.getElementById('themeToggle').textContent = '🌙 Light Mode';
+  }
+  localStorage.setItem('playstoreEdaTheme', theme);
+}
+
+function toggleTheme() {
+  const active = document.body.classList.contains('light') ? 'dark' : 'light';
+  applyTheme(active);
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  const saved = localStorage.getItem('playstoreEdaTheme') || 'dark';
+  applyTheme(saved);
+});
+
+// ══════════════════════════════════════════
+//  RENDER DISPATCHER
+// ══════════════════════════════════════════
+function renderExp(n, data) {
+  if (!data) {
+    setBody('<div class="error-box">No data returned</div>');
+    return;
+  }
+  if (data.error) {
+    setBody(`<div class="error-box">${data.error}: ${data.message || 'Unknown reason'}</div>`);
+    return;
+  }
+
+  const fn = {1:renderExp1,2:renderExp2,3:renderExp3,4:renderExp4,5:renderExp5,
+               6:renderExp6,7:renderExp7,8:renderExp8,9:renderExp9,10:renderExp10};
+  if (fn[n]) {
+    fn[n](data);
+    renderSampleComparison(data);
+  }
+}
+
+// ── helpers ──
+function el(tag, cls, html='') {
+  const e = document.createElement(tag);
+  if(cls) e.className = cls;
+  if(html) e.innerHTML = html;
+  return e;
+}
+function setBody(html) { document.getElementById('panelBody').innerHTML = html; }
+
+function objectToHtmlTable(rows) {
+  if (!Array.isArray(rows) || rows.length === 0) return '<em>No sample rows available</em>';
+  const keys = Object.keys(rows[0]);
+  const head = keys.map(k => `<th>${k}</th>`).join('');
+  const body = rows.map(r => `<tr>${keys.map(k => `<td>${typeof r[k] === 'undefined' || r[k] === null ? '' : String(r[k])}</td>`).join('')}</tr>`).join('');
+  return `<div class="sample-table-wrap"><table class="sample-table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
+}
+
+function renderSampleComparison(data) {
+  if (!data || (!data.before_sample && !data.after_sample && !data.review_sample)) return;
+  let html = '<div class="data-sample-wrapper"><h3>Data snapshot: before / after</h3>';
+  if (data.before_sample) {
+    html += '<div class="sample-block"><strong>Before transformation</strong>' + objectToHtmlTable(data.before_sample) + '</div>';
+  }
+  if (data.review_sample) {
+    html += '<div class="sample-block"><strong>Review source sample</strong>' + objectToHtmlTable(data.review_sample) + '</div>';
+  }
+  if (data.after_sample) {
+    html += '<div class="sample-block"><strong>After transformation</strong>' + objectToHtmlTable(data.after_sample) + '</div>';
+  }
+  html += '</div>';
+
+  const panel = document.getElementById('panelBody');
+  if (panel) panel.insertAdjacentHTML('afterbegin', html);
+}
+
+const PALETTE = ['#6EE7B7','#60A5FA','#F472B6','#FBBF24','#A78BFA','#34D399','#F87171','#38BDF8','#FB923C','#818CF8'];
+const GRID_COLOR = 'rgba(255,255,255,0.07)';
+const TICK_COLOR = 'rgba(255,255,255,0.45)';
+
+function chartDefaults(type, labels, datasets, opts={}) {
+  return {
+    type,
+    data: { labels, datasets },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          labels: { color: TICK_COLOR, font:{family:'DM Mono',size:11}, boxWidth:10 }
+        },
+        tooltip: { bodyFont:{family:'DM Mono'}, titleFont:{family:'Syne'} }
+      },
+      scales: ['bar','line','scatter'].includes(type) ? {
+        x: { grid:{color:GRID_COLOR}, ticks:{color:TICK_COLOR, font:{family:'DM Mono',size:10}} },
+        y: { grid:{color:GRID_COLOR}, ticks:{color:TICK_COLOR, font:{family:'DM Mono',size:10}} }
+      } : undefined,
+      ...opts
+    }
+  };
+}
+
+// ══════════════════════════════════════════
+//  EXP 1 — DESCRIPTIVE STATISTICS
+// ══════════════════════════════════════════
+function renderExp1(d) {
+  setBody(`
+    <div class="exp-intro">Quick business metrics: average rating, installs, price and app size, with distribution and range. Clear first-step view for non-technical decisions.</div>
+    <div class="stat-tabs">
+      ${Object.keys(d.stats).map((c,i)=>`<button class="stab ${i===0?'active':''}" onclick="showStatTab('${c}',this)">${c}</button>`).join('')}
+    </div>
+    <div id="statTabContent"></div>
+    <div class="charts-2col">
+      <div class="chart-box">
+        <div class="chart-label">Rating Distribution Histogram</div>
+        <div style="height:220px"><canvas id="c1a"></canvas></div>
+      </div>
+      <div class="chart-box">
+        <div class="chart-label">Avg Rating by Category (Top 15)</div>
+        <div style="height:220px"><canvas id="c1b"></canvas></div>
+      </div>
+    </div>
+  `);
+
+  // Stats table
+  window._stats1 = d.stats;
+  showStatTab(Object.keys(d.stats)[0], document.querySelector('.stab.active'));
+
+  // Histogram
+  CHARTS.c1a = new Chart(document.getElementById('c1a'), chartDefaults('bar',
+    d.hist.labels,
+    [{ label:'Count', data:d.hist.values, backgroundColor:'rgba(110,231,183,0.7)', borderColor:'#6EE7B7', borderWidth:1, borderRadius:3 }]
+  ));
+
+  // Category avg rating
+  CHARTS.c1b = new Chart(document.getElementById('c1b'), chartDefaults('bar',
+    d.cat_avg.labels,
+    [{ label:'Avg Rating', data:d.cat_avg.values, backgroundColor:d.cat_avg.labels.map((_,i)=>PALETTE[i%PALETTE.length]+'bb'), borderRadius:4 }],
+    {indexAxis:'y'}
+  ));
+}
+
+window.showStatTab = function(col, btn) {
+  document.querySelectorAll('.stab').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  const s = window._stats1[col];
+  const fields = [
+    ['Count',s.count],['Mean',s.mean],['Median',s.median],['Std Dev',s.std],
+    ['Min',s.min],['Max',s.max],['Q1 (25%)',s.q25],['Q3 (75%)',s.q75],
+    ['Skewness',s.skew],['Kurtosis',s.kurt]
+  ];
+  document.getElementById('statTabContent').innerHTML = `
+    <div class="stat-grid">
+      ${fields.map(([l,v])=>`<div class="stat-kv"><span class="stat-k">${l}</span><span class="stat-v">${v}</span></div>`).join('')}
+    </div>`;
+};
+
+// ══════════════════════════════════════════
+//  EXP 2 — MISSING VALUES
+// ══════════════════════════════════════════
+function renderExp2(d) {
+  const rows = Object.entries(d.missing).map(([col,info])=> {
+    const pct = info.pct;
+    const color = pct===0?'#6EE7B7': pct<5?'#FBBF24':'#F87171';
+    return `<div class="miss-row">
+      <span class="miss-col">${col}</span>
+      <div class="miss-bar-wrap">
+        <div class="miss-bar" style="width:${Math.max(pct*10,pct>0?3:0)}%;background:${color}"></div>
+      </div>
+      <span class="miss-pct" style="color:${color}">${pct}%</span>
+      <span class="miss-cnt">${info.missing} null</span>
+    </div>`;
+  }).join('');
+
+  setBody(`
+    <div class="exp-intro">Find missing data issues and show how different fixes affect totals and rating averages.</div>
+    <div class="charts-2col">
+      <div class="chart-box">
+        <div class="chart-label">Missing Values per Column</div>
+        <div class="miss-table">${rows}</div>
+      </div>
+      <div class="chart-box">
+        <div class="chart-label">Imputation Strategy Comparison</div>
+        <div class="kpi-row">
+          <div class="kpi-box"><span class="kpi-n">${d.total}</span><span class="kpi-l">Total Rows</span></div>
+          <div class="kpi-box"><span class="kpi-n">${d.after_drop}</span><span class="kpi-l">After Drop-NA</span></div>
+          <div class="kpi-box"><span class="kpi-n">${(d.total - d.after_drop)}</span><span class="kpi-l">Rows Lost</span></div>
+        </div>
+        <div style="height:180px;margin-top:12px"><canvas id="c2a"></canvas></div>
+      </div>
+    </div>
+    <div class="insight-card">
+      <span class="ins-icon">💡</span>
+      <div><strong>Key Finding:</strong> Rating has the most null values (1,474 rows = 13.6%). 
+      Mean-fill preserves dataset size but shifts distribution. 
+      Dropping rows loses ${d.total - d.after_drop} records. 
+      Original avg rating: <strong>${d.original_avg}</strong> → Mean-filled avg: <strong>${d.filled_avg}</strong> (difference: ${Math.abs(d.original_avg-d.filled_avg).toFixed(4)}).</div>
+    </div>
+    <div class="sample-section">
+      <div class="sample-title">📊 Imputation Examples - Rating Column</div>
+      <div class="sample-subtitle">See how missing values are filled with different strategies</div>
+      <div class="sample-tables">
+        <div class="sample-table-box">
+          <div class="sample-label">Before Imputation (Missing Values)</div>
+          <div class="sample-table">${objectToHtmlTable(d.before_fill_sample)}</div>
+        </div>
+        <div class="sample-table-box">
+          <div class="sample-label">After Mean Imputation</div>
+          <div class="sample-table">${objectToHtmlTable(d.after_fill_mean_sample)}</div>
+        </div>
+        <div class="sample-table-box">
+          <div class="sample-label">After Median Imputation</div>
+          <div class="sample-table">${objectToHtmlTable(d.after_fill_median_sample)}</div>
+        </div>
+      </div>
+    </div>
+  `);
+
+  CHARTS.c2a = new Chart(document.getElementById('c2a'), chartDefaults('bar',
+    ['Drop NaN','Fill-Mean','Fill-Median','Original'],
+    [{ label:'Rating count', data:[d.after_drop, d.filled_mean, d.filled_median, d.total],
+       backgroundColor:['#F87171','#6EE7B7','#60A5FA','#FBBF24'], borderRadius:5 }]
+  ));
+}
+
+// ══════════════════════════════════════════
+//  EXP 3 — DATA MERGING
+// ══════════════════════════════════════════
+function renderExp3(d) {
+  const ms = d.merge_stats;
+  const types = [
+    {name:'Inner Join', cnt:ms.inner,  desc:'Only matching apps in both datasets', color:'#6EE7B7', icon:'⋂'},
+    {name:'Left Join',  cnt:ms.left,   desc:'All apps + matching reviews',          color:'#60A5FA', icon:'⊃'},
+    {name:'Outer Join', cnt:ms.outer,  desc:'All records from both datasets',       color:'#F472B6', icon:'⋃'},
+  ];
+
+  const sentHTML = d.sentiment && d.sentiment.categories ? `
+    <div class="chart-box" style="grid-column:1/-1">
+      <div class="chart-label">Sentiment Distribution by Category (after Inner Join)</div>
+      <div style="height:240px"><canvas id="c3b"></canvas></div>
+    </div>` : '';
+
+  setBody(`
+    <div class="exp-intro">Match app listings with review sentiment to understand positivity and issues per category.</div>
+    <div class="merge-cards">
+      ${types.map(t=>`
+        <div class="merge-card" style="border-color:${t.color}22">
+          <div class="merge-icon" style="color:${t.color}">${t.icon}</div>
+          <div class="merge-name">${t.name}</div>
+          <div class="merge-num" style="color:${t.color}">${t.cnt.toLocaleString()}</div>
+          <div class="merge-desc">${t.desc}</div>
+        </div>`).join('')}
+    </div>
+    <div class="merge-info-row">
+      <span>Apps dataset: <strong>${ms.apps_df.toLocaleString()}</strong></span>
+      <span>Reviews dataset: <strong>${ms.reviews_df.toLocaleString()}</strong></span>
+      <span>Merge key: <strong>App name</strong></span>
+    </div>
+    <div class="charts-2col">
+      <div class="chart-box">
+        <div class="chart-label">Record Count Comparison</div>
+        <div style="height:200px"><canvas id="c3a"></canvas></div>
+      </div>
+      ${sentHTML}
+    </div>
+    <div class="insight-card">
+      <span class="ins-icon">💡</span>
+      <div><strong>Observation:</strong> Inner join retains only ${ms.inner.toLocaleString()} records where app names match exactly across both files. Left join preserves all ${ms.left.toLocaleString()} Play Store apps. Outer join at ${ms.outer.toLocaleString()} rows captures all records including unmatched.</div>
+    </div>
+  `);
+
+  CHARTS.c3a = new Chart(document.getElementById('c3a'), chartDefaults('bar',
+    ['Apps DF','Reviews DF','Inner','Left','Outer'],
+    [{ data:[ms.apps_df,ms.reviews_df,ms.inner,ms.left,ms.outer],
+       backgroundColor:['#818CF8','#38BDF8','#6EE7B7','#60A5FA','#F472B6'], borderRadius:5 }],
+    {plugins:{legend:{display:false}}}
+  ));
+
+  if(d.sentiment && d.sentiment.categories) {
+    CHARTS.c3b = new Chart(document.getElementById('c3b'), chartDefaults('bar',
+      d.sentiment.categories,
+      [
+        {label:'Positive', data:d.sentiment.positive, backgroundColor:'rgba(110,231,183,0.8)', borderRadius:3},
+        {label:'Negative', data:d.sentiment.negative, backgroundColor:'rgba(248,113,113,0.8)', borderRadius:3},
+        {label:'Neutral',  data:d.sentiment.neutral,  backgroundColor:'rgba(96,165,250,0.8)',  borderRadius:3},
+      ],
+      {scales:{x:{stacked:true,grid:{color:GRID_COLOR},ticks:{color:TICK_COLOR,font:{size:9}}},
+               y:{stacked:true,grid:{color:GRID_COLOR},ticks:{color:TICK_COLOR}}}}
+    ));
+  }
+}
+
+// ══════════════════════════════════════════
+//  EXP 4 — OLAP OPERATIONS
+// ══════════════════════════════════════════
+function renderExp4(d) {
+  const pivRows = d.pivot.map(r=>`
+    <tr>
+      <td>${r.Category}</td>
+      <td><span class="rate-badge">${r.avg_rating} ★</span></td>
+      <td>${(r.avg_installs/1e6).toFixed(1)}M</td>
+      <td>${r.count}</td>
+    </tr>`).join('');
+
+  const drillRows = d.drill_sample.slice(0,10).map(r=>`
+    <tr><td>${r.Category}</td><td>${r.Type}</td>
+    <td><span class="rate-badge">${r.avg_rating} ★</span></td>
+    <td>${(r.total_installs/1e6).toFixed(0)}M</td>
+    <td>${r.app_count}</td></tr>`).join('');
+
+  setBody(`
+    <div class="exp-intro">Explore key metrics from category and type layers so non-technical users can find top segments and patterns fast.</div>
+    <div class="olap-ops">
+      <div class="olap-box">
+        <div class="olap-op">Roll-Up</div>
+        <div class="olap-val">${d.rollup.overall_avg_rating}</div>
+        <div class="olap-desc">Overall avg rating<br>${d.rollup.total_apps.toLocaleString()} apps · ${(d.rollup.total_installs/1e9).toFixed(1)}B installs</div>
+      </div>
+      <div class="olap-box">
+        <div class="olap-op">Slice</div>
+        <div class="olap-val">GAME</div>
+        <div class="olap-desc">Category dimension sliced<br>${d.game_slice.map(s=>`${s.Type}: ${s.avg_rating}★`).join(' · ')}</div>
+      </div>
+      <div class="olap-box">
+        <div class="olap-op">Dice</div>
+        <div class="olap-val">${d.dice_count}</div>
+        <div class="olap-desc">GAME + Free + Rating&gt;4<br>multi-dimension filter</div>
+      </div>
+    </div>
+    <div class="charts-2col">
+      <div class="chart-box">
+        <div class="chart-label">Pivot: Top 8 Categories — Avg Rating</div>
+        <div style="height:200px"><canvas id="c4a"></canvas></div>
+      </div>
+      <div class="chart-box">
+        <div class="chart-label">Drill-Down: Category × Type</div>
+        <div class="scroll-table">
+          <table class="data-table">
+            <thead><tr><th>Category</th><th>Type</th><th>Avg Rating</th><th>Total Installs</th><th>Count</th></tr></thead>
+            <tbody>${drillRows}</tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="chart-box" style="margin-top:12px">
+      <div class="chart-label">Pivot Table: Top 8 Categories</div>
+      <div class="scroll-table">
+        <table class="data-table">
+          <thead><tr><th>Category</th><th>Avg Rating</th><th>Avg Installs</th><th>App Count</th></tr></thead>
+          <tbody>${pivRows}</tbody>
+        </table>
+      </div>
+    </div>
+  `);
+
+  CHARTS.c4a = new Chart(document.getElementById('c4a'), chartDefaults('bar',
+    d.pivot.map(r=>r.Category),
+    [{ data:d.pivot.map(r=>r.avg_rating),
+       backgroundColor:d.pivot.map((_,i)=>PALETTE[i%PALETTE.length]+'cc'), borderRadius:5 }],
+    {plugins:{legend:{display:false}},scales:{
+      x:{grid:{color:GRID_COLOR},ticks:{color:TICK_COLOR,font:{size:9}}},
+      y:{min:3.5,max:4.8,grid:{color:GRID_COLOR},ticks:{color:TICK_COLOR}}
+    }}
+  ));
+}
+
+// ══════════════════════════════════════════
+//  EXP 5 — DATA REPRESENTATION
+// ══════════════════════════════════════════
+function renderExp5(d) {
+  setBody(`
+    <div class="exp-intro">User-friendly visuals to show which app categories lead in installs, ratings, and content classification.</div>
+    <div class="charts-2col">
+      <div class="chart-box">
+        <div class="chart-label">Total Installs by Category (Bar)</div>
+        <div style="height:260px"><canvas id="c5a"></canvas></div>
+      </div>
+      <div class="chart-box">
+        <div class="chart-label">Reviews vs Rating (Scatter)</div>
+        <div style="height:260px"><canvas id="c5b"></canvas></div>
+      </div>
+    </div>
+    <div class="charts-2col" style="margin-top:12px">
+      <div class="chart-box">
+        <div class="chart-label">Content Rating Distribution (Pie)</div>
+        <div style="height:240px"><canvas id="c5c"></canvas></div>
+      </div>
+      <div class="chart-box">
+        <div class="chart-label">Rating Box Plot — Top 6 Categories</div>
+        <div id="boxPlot" style="padding:8px"></div>
+      </div>
+    </div>
+  `);
+
+  // Bar
+  CHARTS.c5a = new Chart(document.getElementById('c5a'), chartDefaults('bar',
+    d.bar.labels,
+    [{label:'Total Installs', data:d.bar.values,
+      backgroundColor:d.bar.labels.map((_,i)=>PALETTE[i%PALETTE.length]+'aa'), borderRadius:4}],
+    {indexAxis:'y', plugins:{legend:{display:false}},
+     scales:{x:{grid:{color:GRID_COLOR},ticks:{color:TICK_COLOR,callback:v=>v>=1e9?(v/1e9).toFixed(1)+'B':v>=1e6?(v/1e6).toFixed(0)+'M':v}},
+             y:{grid:{color:GRID_COLOR},ticks:{color:TICK_COLOR,font:{size:10}}}}}
+  ));
+
+  // Scatter
+  CHARTS.c5b = new Chart(document.getElementById('c5b'), {
+    type:'scatter',
+    data:{ datasets:[{
+      data: d.scatter.x.map((x,i)=>({x:Math.log10(x+1), y:d.scatter.y[i]})),
+      backgroundColor:'rgba(110,231,183,0.4)', pointRadius:3, pointHoverRadius:5
+    }]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false}},
+      scales:{
+        x:{title:{display:true,text:'Log10(Reviews)',color:TICK_COLOR},grid:{color:GRID_COLOR},ticks:{color:TICK_COLOR}},
+        y:{title:{display:true,text:'Rating',color:TICK_COLOR},min:1,max:5,grid:{color:GRID_COLOR},ticks:{color:TICK_COLOR}}
+      }}
+  });
+
+  // Pie
+  CHARTS.c5c = new Chart(document.getElementById('c5c'), {
+    type:'doughnut',
+    data:{ labels:d.pie.labels, datasets:[{data:d.pie.values, backgroundColor:PALETTE, borderWidth:2, borderColor:'#0f1117'}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'55%',
+      plugins:{legend:{position:'bottom',labels:{color:TICK_COLOR,font:{family:'DM Mono',size:10}}}}}
+  });
+
+  // Custom box plot
+  const bp = document.getElementById('boxPlot');
+  bp.innerHTML = Object.entries(d.box).map(([cat,s])=>{
+    const range = s.max - s.min;
+    const pct = v => ((v-s.min)/range*100).toFixed(1);
+    const q1p = pct(s.q1), medp = pct(s.med), q3p = pct(s.q3);
+    return `<div class="bplot-row">
+      <span class="bplot-cat">${cat}</span>
+      <div class="bplot-track">
+        <div class="bplot-iqr" style="left:${q1p}%;width:${pct(s.q3)-pct(s.q1)}%"></div>
+        <div class="bplot-med" style="left:${medp}%"></div>
+        <div class="bplot-whisker" style="left:0%;width:${q1p}%"></div>
+        <div class="bplot-whisker" style="left:${pct(s.q3)}%;width:${100-pct(s.q3)}%"></div>
+      </div>
+      <span class="bplot-stats">${s.min}–${s.q1}–<strong>${s.med}</strong>–${s.q3}–${s.max}</span>
+    </div>`;
+  }).join('');
+}
+
+// ══════════════════════════════════════════
+//  EXP 6 — TIME VARIANT ANALYSIS
+// ══════════════════════════════════════════
+function renderExp6(d) {
+  setBody(`
+    <div class="exp-intro">Simple time charts for update frequency and rating changes over months and years.</div>
+    <div class="charts-2col">
+      <div class="chart-box">
+        <div class="chart-label">Monthly App Updates — 2018</div>
+        <div style="height:220px"><canvas id="c6a"></canvas></div>
+      </div>
+      <div class="chart-box">
+        <div class="chart-label">Avg Rating by Month — 2018</div>
+        <div style="height:220px"><canvas id="c6b"></canvas></div>
+      </div>
+    </div>
+    <div class="charts-2col" style="margin-top:12px">
+      <div class="chart-box">
+        <div class="chart-label">Yearly Update Count</div>
+        <div style="height:200px"><canvas id="c6c"></canvas></div>
+      </div>
+      <div class="chart-box">
+        <div class="chart-label">Quarterly Avg Rating — 2018</div>
+        <div style="height:200px"><canvas id="c6d"></canvas></div>
+      </div>
+    </div>
+    <div class="insight-card">
+      <span class="ins-icon">💡</span>
+      <div><strong>Seasonality:</strong> July has the highest update activity — likely driven by summer release cycles. Q3 shows peak engagement. App update frequency peaks in mid-year months, suggesting developers align releases with play-store promotional windows.</div>
+    </div>
+  `);
+
+  const months = d.monthly.map(r=>r.MonthName);
+  const counts = d.monthly.map(r=>r.count);
+  const ratings= d.monthly.map(r=>r.avg_rating);
+
+  CHARTS.c6a = new Chart(document.getElementById('c6a'), chartDefaults('bar', months,
+    [{label:'Updates', data:counts, backgroundColor:'rgba(110,231,183,0.7)', borderColor:'#6EE7B7', borderRadius:4}]
+  ));
+
+  CHARTS.c6b = new Chart(document.getElementById('c6b'), chartDefaults('line', months,
+    [{label:'Avg Rating', data:ratings, borderColor:'#F472B6', backgroundColor:'rgba(244,114,182,0.15)',
+      fill:true, tension:0.4, pointBackgroundColor:'#F472B6', pointRadius:4}]
+  ));
+
+  CHARTS.c6c = new Chart(document.getElementById('c6c'), chartDefaults('bar',
+    d.yearly.map(r=>r.Year),
+    [{label:'Apps Updated', data:d.yearly.map(r=>r.count),
+      backgroundColor:d.yearly.map((_,i)=>PALETTE[i%PALETTE.length]+'bb'), borderRadius:4}]
+  ));
+
+  CHARTS.c6d = new Chart(document.getElementById('c6d'), chartDefaults('line',
+    (d.quarterly||[]).map(r=>'Q'+r.Quarter),
+    [{label:'Avg Rating', data:(d.quarterly||[]).map(r=>r.Rating),
+      borderColor:'#FBBF24', backgroundColor:'rgba(251,191,36,0.15)',
+      fill:true, tension:0.4, pointRadius:5, pointBackgroundColor:'#FBBF24'}]
+  ));
+}
+
+// ══════════════════════════════════════════
+//  EXP 7 — OLS REGRESSION
+// ══════════════════════════════════════════
+function renderExp7(d) {
+  const coeffRows = d.coefficients.map(c=>{
+    const sig = Math.abs(c.t_val) > 2;
+    return `<tr class="${sig?'sig-row':''}">
+      <td>${c.feature}</td>
+      <td class="mono">${c.coeff > 0 ? '+':''} ${c.coeff}</td>
+      <td class="mono">${c.se}</td>
+      <td class="mono ${Math.abs(c.t_val)>3?'sig-val':''}">${c.t_val}</td>
+      <td>${sig ? '<span class="sig-badge">✓ sig</span>' : '<span class="nosig-badge">—</span>'}</td>
+    </tr>`;
+  }).join('');
+
+  setBody(`
+    <div class="exp-intro">Regression summary for non-technical stakeholders: shows which app signals correlate with higher ratings.</div>
+    <div class="reg-kpis">
+      <div class="reg-kpi"><span class="reg-k">R²</span><span class="reg-v">${d.r2}</span></div>
+      <div class="reg-kpi"><span class="reg-k">Model</span><span class="reg-v">OLS</span></div>
+      <div class="reg-kpi"><span class="reg-k">Features</span><span class="reg-v">4</span></div>
+      <div class="reg-kpi"><span class="reg-k">Dep. Var</span><span class="reg-v">Rating</span></div>
+    </div>
+    <div class="chart-box" style="margin-bottom:12px">
+      <div class="chart-label">Regression Coefficients</div>
+      <div class="scroll-table">
+        <table class="data-table">
+          <thead><tr><th>Feature</th><th>Coefficient</th><th>Std Error</th><th>t-value</th><th>Significant</th></tr></thead>
+          <tbody>${coeffRows}</tbody>
+        </table>
+      </div>
+    </div>
+    <div class="charts-2col">
+      <div class="chart-box">
+        <div class="chart-label">Actual vs Predicted Rating</div>
+        <div style="height:220px"><canvas id="c7a"></canvas></div>
+      </div>
+      <div class="chart-box">
+        <div class="chart-label">Residual Distribution</div>
+        <div style="height:220px"><canvas id="c7b"></canvas></div>
+      </div>
+    </div>
+    <div class="insight-card">
+      <span class="ins-icon">💡</span>
+      <div><strong>Interpretation:</strong> R² = ${d.r2} indicates the model explains ${(d.r2*100).toFixed(1)}% of rating variance. Log(Reviews) has the strongest effect — more engaged users tend to rate higher. Price shows a ${d.coefficients.find(c=>c.feature==='Price')?.coeff > 0 ? 'positive':'negative'} coefficient, suggesting premium apps may be rated differently.</div>
+    </div>
+  `);
+
+  if(d.avp && d.avp.actual) {
+    CHARTS.c7a = new Chart(document.getElementById('c7a'), {
+      type:'scatter',
+      data:{ datasets:[
+        { data:d.avp.actual.map((a,i)=>({x:a,y:d.avp.predicted[i]})),
+          backgroundColor:'rgba(110,231,183,0.4)', pointRadius:2 },
+        { data:[{x:1,y:1},{x:5,y:5}], type:'line',
+          borderColor:'rgba(255,255,255,0.3)', borderDash:[4,4],
+          pointRadius:0, borderWidth:1 }
+      ]},
+      options:{ responsive:true, maintainAspectRatio:false,
+        plugins:{ legend:{display:false} },
+        scales:{ x:{title:{display:true,text:'Actual',color:TICK_COLOR}, grid:{color:GRID_COLOR}, ticks:{color:TICK_COLOR}},
+                 y:{title:{display:true,text:'Predicted',color:TICK_COLOR}, grid:{color:GRID_COLOR}, ticks:{color:TICK_COLOR}} } }
+    });
+  }
+
+  if(d.res_hist && d.res_hist.labels) {
+    CHARTS.c7b = new Chart(document.getElementById('c7b'), chartDefaults('bar',
+      d.res_hist.labels,
+      [{label:'Frequency', data:d.res_hist.values, backgroundColor:'rgba(248,113,113,0.7)', borderRadius:2}],
+      {plugins:{legend:{display:false}}}
+    ));
+  }
+}
+
+// ══════════════════════════════════════════
+//  EXP 8 — FORECASTING
+// ══════════════════════════════════════════
+function renderExp8(d) {
+  const allLabels = [...d.labels, ...d.forecast_labels];
+  const actualPad = [...d.actual, ...Array(d.forecast_labels.length).fill(null)];
+  const smaPad    = [...(d.sma||[]), ...Array(d.forecast_labels.length).fill(null)];
+  const emaPad    = [...(d.ema||[]), ...Array(d.forecast_labels.length).fill(null)];
+  const fcPad     = [...Array(d.labels.length).fill(null), ...d.forecast];
+
+  setBody(`
+    <div class="exp-intro">Straightforward forecast of app update volumes with simple trend models and future projection.</div>
+    <div class="forecast-kpis">
+      <div class="fkpi"><span class="fk-l">Trend Slope</span><span class="fk-v">${d.slope > 0 ? '↗':' ↘'} ${d.slope}</span></div>
+      <div class="fkpi"><span class="fk-l">Linear R²</span><span class="fk-v">${d.r2}</span></div>
+      <div class="fkpi"><span class="fk-l">Forecast Period</span><span class="fk-v">+6 months</span></div>
+      <div class="fkpi"><span class="fk-l">Next Month Est.</span><span class="fk-v">${d.forecast[0]} apps</span></div>
+    </div>
+    <div class="chart-box">
+      <div class="chart-label">App Update Forecast — Actual + SMA + EMA + Linear Projection</div>
+      <div style="height:320px"><canvas id="c8a"></canvas></div>
+    </div>
+    <div class="insight-card" style="margin-top:12px">
+      <span class="ins-icon">💡</span>
+      <div><strong>Forecast Insight:</strong> The ${d.slope > 0 ? 'upward':'downward'} trend (slope ${d.slope}) suggests ${d.slope>0?'growing':'declining'} app update activity. 
+      EMA (α=0.3) reacts faster to recent changes than SMA (3-month window). 
+      Linear projection forecasts ~${d.forecast[5]} apps updated in 6 months.</div>
+    </div>
+  `);
+
+  CHARTS.c8a = new Chart(document.getElementById('c8a'), {
+    type:'line',
+    data:{ labels:allLabels, datasets:[
+      { label:'Actual',     data:actualPad, borderColor:'#6EE7B7', backgroundColor:'rgba(110,231,183,0.1)', fill:true,  tension:0.3, pointRadius:0, borderWidth:2 },
+      { label:'SMA (3mo)', data:smaPad,    borderColor:'#60A5FA', fill:false, tension:0.4, pointRadius:0, borderWidth:1.5, borderDash:[4,3] },
+      { label:'EMA (α=0.3)',data:emaPad,   borderColor:'#FBBF24', fill:false, tension:0.4, pointRadius:0, borderWidth:1.5, borderDash:[2,3] },
+      { label:'Forecast',  data:fcPad,    borderColor:'#F472B6', fill:false, tension:0.3, pointRadius:4, pointBackgroundColor:'#F472B6', borderWidth:2, borderDash:[6,4] },
+    ]},
+    options:{ responsive:true, maintainAspectRatio:false,
+      plugins:{ legend:{labels:{color:TICK_COLOR,font:{family:'DM Mono',size:11}}} },
+      scales:{
+        x:{ grid:{color:GRID_COLOR}, ticks:{color:TICK_COLOR,font:{size:9}, maxTicksLimit:16} },
+        y:{ grid:{color:GRID_COLOR}, ticks:{color:TICK_COLOR} }
+      } }
+  });
+}
+
+// ══════════════════════════════════════════
+//  EXP 9 — HYPOTHESIS TESTING
+// ══════════════════════════════════════════
+function renderExp9(d) {
+  const resultCards = d.results.map(r=>{
+    const reject = r.reject;
+    return `<div class="hyp-card ${reject?'hyp-reject':'hyp-accept'}">
+      <div class="hyp-header">
+        <span class="hyp-id">${r.id}</span>
+        <span class="hyp-test">${r.test}</span>
+        <span class="hyp-verdict ${reject?'verdict-reject':'verdict-accept'}">${reject?'Reject H₀':'Fail to Reject H₀'}</span>
+      </div>
+      <div class="hyp-body">
+        <div class="hyp-hypothesis">H₀: ${r.hypothesis}</div>
+        <div class="hyp-stats">
+          <span>Stat = <strong>${r.stat}</strong></span>
+          <span>p-value = <strong class="${reject?'pval-sig':'pval-ns'}">${r.p_value}</strong></span>
+          ${r.group1_mean !== null ? `<span>${r.label1} = <strong>${r.group1_mean}</strong></span>` : ''}
+          ${r.group2_mean !== null ? `<span>${r.label2} = <strong>${r.group2_mean}</strong></span>` : ''}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  setBody(`
+    <div class="exp-intro">Simple comparisons to verify whether free vs paid apps or major genres behave differently.</div>
+    <div class="alpha-banner">Confidence check: we use standard 95% level to indicate strong differences.</div>
+    <div class="hyp-list">${resultCards}</div>
+    <div class="chart-box" style="margin-top:12px">
+      <div class="chart-label">Rating Distribution: Free vs Paid (H1)</div>
+      <div style="height:220px"><canvas id="c9a"></canvas></div>
+    </div>
+  `);
+
+  if(d.dist) {
+    CHARTS.c9a = new Chart(document.getElementById('c9a'), chartDefaults('line',
+      d.dist.bins,
+      [
+        { label:'Free Apps',  data:d.dist.free, borderColor:'#6EE7B7', backgroundColor:'rgba(110,231,183,0.2)', fill:true, tension:0.4, pointRadius:0 },
+        { label:'Paid Apps',  data:d.dist.paid, borderColor:'#FBBF24', backgroundColor:'rgba(251,191,36,0.15)', fill:true, tension:0.4, pointRadius:0 },
+      ]
+    ));
+  }
+}
+
+// ══════════════════════════════════════════
+//  EXP 10 — CASE STUDY DASHBOARD
+// ══════════════════════════════════════════
+function renderExp10(d) {
+  const top10rows = d.top10.map((a,i)=>`
+    <tr>
+      <td><span class="rank-badge">#${i+1}</span></td>
+      <td class="app-name-cell">${a.App}</td>
+      <td><span class="cat-pill">${a.Category}</span></td>
+      <td>${a.Type}</td>
+      <td><span class="rate-badge">${a.Rating} ★</span></td>
+      <td>${a.Installs >= 1e9 ? (a.Installs/1e9).toFixed(1)+'B' : (a.Installs/1e6).toFixed(0)+'M'}</td>
+      <td class="mono">${a.Success}</td>
+    </tr>`).join('');
+
+  setBody(`
+    <div class="exp-intro">Executive dashboard: top apps, market share, categories and key indicators in one glance.</div>
+    <div class="dash-kpis">
+      <div class="dkpi"><span class="dk-icon">👑</span><span class="dk-v">${d.kpis.top_category}</span><span class="dk-l">Top by Installs</span></div>
+      <div class="dkpi"><span class="dk-icon">⭐</span><span class="dk-v">${d.kpis.highest_rated_cat}</span><span class="dk-l">Highest Rated Cat.</span></div>
+      <div class="dkpi"><span class="dk-icon">⚔️</span><span class="dk-v">${d.kpis.most_competitive}</span><span class="dk-l">Most Competitive</span></div>
+      <div class="dkpi"><span class="dk-icon">💰</span><span class="dk-v">$${d.kpis.avg_price_paid}</span><span class="dk-l">Avg Paid Price</span></div>
+      <div class="dkpi"><span class="dk-icon">🆓</span><span class="dk-v">${d.kpis.free_pct}%</span><span class="dk-l">Free Apps</span></div>
+    </div>
+    <div class="charts-2col">
+      <div class="chart-box">
+        <div class="chart-label">Market Share by Installs — Top 10 Categories</div>
+        <div style="height:260px"><canvas id="c10a"></canvas></div>
+      </div>
+      <div class="chart-box">
+        <div class="chart-label">Competitive Bubble Map (Avg Rating vs Avg Installs)</div>
+        <div style="height:260px"><canvas id="c10b"></canvas></div>
+      </div>
+    </div>
+    <div class="chart-box" style="margin-top:12px">
+      <div class="chart-label">Top 10 Apps by Success Score (Rating × Log Installs)</div>
+      <div class="scroll-table">
+        <table class="data-table">
+          <thead><tr><th>Rank</th><th>App</th><th>Category</th><th>Type</th><th>Rating</th><th>Installs</th><th>Success Score</th></tr></thead>
+          <tbody>${top10rows}</tbody>
+        </table>
+      </div>
+    </div>
+  `);
+
+  // Donut market share
+  CHARTS.c10a = new Chart(document.getElementById('c10a'), {
+    type:'doughnut',
+    data:{ labels:d.market_share.labels,
+           datasets:[{data:d.market_share.values, backgroundColor:PALETTE, borderWidth:2, borderColor:'#0f1117'}] },
+    options:{ responsive:true, maintainAspectRatio:false, cutout:'45%',
+      plugins:{legend:{position:'right',labels:{color:TICK_COLOR,font:{family:'DM Mono',size:10},boxWidth:10}},
+               tooltip:{callbacks:{label:ctx=>`${ctx.label}: ${ctx.raw.toFixed(1)}%`}}} }
+  });
+
+  // Bubble chart
+  const bubbleData = d.bubble.map((r,i)=>({
+    x: r.avg_rating,
+    y: r.avg_installs/1e6,
+    r: Math.sqrt(r.count)*1.2
+  }));
+  CHARTS.c10b = new Chart(document.getElementById('c10b'), {
+    type:'bubble',
+    data:{ datasets: d.bubble.map((r,i)=>({
+      label:r.Category,
+      data:[{x:r.avg_rating, y:r.avg_installs/1e6, r:Math.min(Math.sqrt(r.count)*1.1, 28)}],
+      backgroundColor: PALETTE[i%PALETTE.length]+'99',
+      borderColor: PALETTE[i%PALETTE.length]
+    }))},
+    options:{ responsive:true, maintainAspectRatio:false,
+      plugins:{ legend:{display:false}, tooltip:{callbacks:{
+        label: ctx => `${ctx.dataset.label}: Rating ${ctx.raw.x}, ${ctx.raw.y.toFixed(1)}M avg installs`
+      }}},
+      scales:{
+        x:{title:{display:true,text:'Avg Rating',color:TICK_COLOR}, min:3.8,max:4.6, grid:{color:GRID_COLOR}, ticks:{color:TICK_COLOR}},
+        y:{title:{display:true,text:'Avg Installs (M)',color:TICK_COLOR}, grid:{color:GRID_COLOR}, ticks:{color:TICK_COLOR}}
+      } }
+  });
+}
+</script>
+</body>
+</html>
